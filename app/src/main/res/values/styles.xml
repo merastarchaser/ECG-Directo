@@ -1,0 +1,8 @@
+<resources>
+    <style name="EcgTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#100C0F</item>
+        <item name="android:colorAccent">#FF667E</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

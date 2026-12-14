@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- The shared APK is distributed by sideloading, not through Google Play. -->
+    <uses-feature android:name="android.hardware.type.watch" android:required="false"
+        tools:ignore="InvalidWearFeatureAttribute" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+    <application android:allowBackup="false" android:label="ECG Directo" android:icon="@drawable/ic_ecg" android:theme="@style/EcgTheme">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".SheetActivity" android:exported="false" android:screenOrientation="sensorLandscape" />
+        <service android:name=".RecordingListener" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/ecg-directo/v2/recordings/" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
